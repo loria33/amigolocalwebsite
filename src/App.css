@@ -238,7 +238,7 @@ h3 {
 .hero-visual::before {
   content: "";
   position: absolute;
-  inset: -50px -25px;
+  inset: -50px 0;
   background: radial-gradient(ellipse at 65% 25%, #70214740, transparent 58%),
     radial-gradient(ellipse at 30% 75%, #234d7938, transparent 60%);
   z-index: -2;

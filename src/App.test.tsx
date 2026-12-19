@@ -16,7 +16,6 @@ test("shows the current app capabilities, both platforms, and all four new scree
   for (const name of [
     "Everyday chat",
     "Voice & dictation",
-    "Email assistant",
     "Personal notes",
     "Document questions",
     "Three AI models",

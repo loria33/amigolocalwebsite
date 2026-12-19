@@ -8,6 +8,7 @@ import {
   useLocation,
 } from "react-router-dom";
 import legal from "./legal.json";
+import "./App.css";
 
 const APP_STORE = "https://apple.co/4lfDUpI";
 const PLAY_STORE = process.env.REACT_APP_GOOGLE_PLAY_URL;
