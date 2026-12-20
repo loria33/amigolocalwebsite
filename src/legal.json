@@ -1,5 +1,5 @@
 {
-  "updated": "September 26, 2026",
+  "updated": "December 19, 2026",
   "privacy": {
     "title": "Privacy Policy",
     "file": "privacy-standalone.html",
@@ -100,14 +100,14 @@
       {
         "title": "3. Free features and trial",
         "paragraphs": [
-          "The free plan includes Smarty chat and limited daily access to additional tools. The current app provides unlimited Smarty chat, 10 minutes of dictation, 3 email polishes, 10 note polishes, and 5 document questions per day. Dictation time is shared across microphone features, and daily allowances reset at local midnight.",
+          "The free plan includes chat with all three models and limited daily access to additional tools. The current app provides unlimited chat, 10 minutes of dictation, 3 email polishes, 10 note polishes, and 5 document questions per day. Dictation time is shared across microphone features, and daily allowances reset at local midnight.",
           "A seven-day trial tracked locally in the app provides access to Premium features. The local trial itself does not create or automatically convert into a paid subscription. After it ends, the free plan applies unless you choose to purchase Premium. The app’s current offer and store checkout explain the available plans."
         ]
       },
       {
         "title": "4. Premium subscriptions and payment",
         "paragraphs": [
-          "Premium offers access to all three models and removes the free plan’s daily feature allowances. Monthly and yearly subscriptions are purchased through Apple App Store or Google Play. The store checkout displays the applicable price, currency, billing period, and any offer conditions before you confirm.",
+          "Premium removes the free plan’s daily feature allowances; all three models are available on the free plan. Monthly and yearly subscriptions are purchased through Apple App Store or Google Play. The store checkout displays the applicable price, currency, billing period, and any offer conditions before you confirm.",
           "Paid subscriptions renew automatically unless canceled through the store under its applicable terms. Manage or cancel through the store account used to purchase. Deleting the app does not cancel a subscription. Use Restore Purchases in the app when needed. Refund requests and billing disputes are handled under the relevant store’s policies and applicable law."
         ]
       },

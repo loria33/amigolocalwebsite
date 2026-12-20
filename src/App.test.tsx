@@ -15,6 +15,7 @@ test("shows the current app capabilities, both platforms, and all four new scree
   );
   for (const name of [
     "Everyday chat",
+    "Hands-free conversation",
     "Voice & dictation",
     "Personal notes",
     "Document questions",
@@ -39,6 +40,27 @@ test("shows the current app capabilities, both platforms, and all four new scree
       )
     ).size
   ).toBe(4);
+});
+
+test("features hands-free, says every model is free, and leaves the email assistant out", () => {
+  render(<App />);
+  expect(
+    screen.getByRole("heading", { level: 2, name: /Tap the headphones/ })
+  ).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Hands-free" })).toHaveAttribute(
+    "href",
+    "/#hands-free"
+  );
+  expect(document.getElementById("hands-free")).toBeInTheDocument();
+  // The illustration is not a screenshot, so it must not count as a figure.
+  expect(document.querySelector("#hands-free figure")).toBeNull();
+
+  const home = screen.getByRole("main").textContent || "";
+  expect(home).toMatch(/All three models are free/);
+  expect(home).not.toMatch(/Premium unlocks/);
+  expect(home).not.toMatch(/email/i);
+  // Recognition goes through the OS speech service: do not claim it is local.
+  expect(home).toMatch(/Speech\s+recognition uses your device’s speech services/);
 });
 
 test("navigates to separate privacy and terms pages with the app’s existing standalone URLs", () => {
@@ -74,4 +96,10 @@ test("policies disclose speech-service limits and the distinction between trial 
   expect(legal.terms.sections.flatMap((s) => s.paragraphs).join(" ")).toMatch(
     /does not create or automatically convert into a paid subscription/
   );
+});
+
+test("terms say all three models are on the free plan", () => {
+  const terms = legal.terms.sections.flatMap((s) => s.paragraphs).join(" ");
+  expect(terms).toMatch(/all three models are available on the free plan/);
+  expect(terms).not.toMatch(/Premium offers access to all three models/);
 });

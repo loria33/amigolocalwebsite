@@ -32,11 +32,12 @@ These exact URLs are already referenced by `AmigoLocal/utils/subscriptionConfig.
 Website descriptions were checked against the adjacent app's implementation:
 
 - `App.tsx`, `ThreadsDrawer.tsx`: local chat and saved threads.
-- `utils/VoiceService.ts`, `dictate.tsx`: speech input and read-aloud behavior. Speech recognition depends on device services; do not promise that every voice interaction stays offline.
-- `EmailAssistant.tsx`: guided subject/body dictation, polishing, copying, and read-back. Sending happens outside AmigoLocal after the user copies the draft.
+- `App.tsx` (`toggleHandsFree`), `components/HandsFreeIntro.tsx`, `hooks/useHandsFree.ts`: hands-free conversation from the top headphones button. The steps on the site follow the app's own intro text.
+- `utils/VoiceService.ts`, `dictate.tsx`: speech input and read-aloud behavior. The language model and the voice that reads replies (a bundled DaVoice model) run on the device. Speech recognition does not: `react-native-davoice-tts` 1.0.407 uses Apple's `SFSpeechRecognizer` on iOS without requiring on-device recognition, and the platform `SpeechRecognizer` on Android with a prefer-offline hint. Do not promise that speech-to-text stays on the device or works offline unless that changes.
+- `EmailAssistant.tsx`: still in the app, deliberately not marketed. The home page does not mention it; the policies in `src/legal.json` still do, because they describe the app as shipped.
 - `NotesScreen.tsx`, `utils/notesStore.ts`: locally saved notes and AI polishing.
 - `SpecialAmigo.tsx` and native PDF modules: text and PDF questions. DOCX parsing is a placeholder and is not advertised.
 - `constants.ts`: Smarty (1.1 GB), Gema (1.6 GB), TriGema (2.8 GB).
-- `utils/freeTierConfig.ts`, `utils/subscriptionConfig.ts`: daily free allowances, Premium access, seven-day local trial, and subscriptions. Prices are deliberately left to store checkout.
+- `utils/freeTierConfig.ts`, `utils/subscriptionConfig.ts`: all three models are free; Premium removes the daily free allowances. Also the seven-day local trial and subscriptions. Prices are deliberately left to store checkout.
 
-All four original September 26, 2026 simulator screenshots in `public/` appear in the gallery. The conversation screenshot is also used in the hero. Existing image files remain available.
+All four original September 26, 2026 simulator screenshots in `public/` appear in the gallery. The conversation screenshot is also used in the hero. Existing image files remain available. The hands-free panel is an illustration built in CSS, not a screenshot, and is labelled as one.

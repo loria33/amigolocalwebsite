@@ -58,10 +58,11 @@ function Icon({ name, className = "" }: { name: string; className?: string }) {
         <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" />
       </>
     ),
-    mail: (
+    headphones: (
       <>
-        <rect x="3" y="5" width="18" height="14" rx="3" />
-        <path d="m3 7 9 6 9-6" />
+        <path d="M4 14v-3a8 8 0 0 1 16 0v3" />
+        <rect x="3" y="13" width="5" height="8" rx="2" />
+        <rect x="16" y="13" width="5" height="8" rx="2" />
       </>
     ),
     note: (
@@ -181,6 +182,12 @@ function Home() {
       tag: "Everyday chat",
     },
     {
+      icon: "headphones",
+      title: "Talk it through, out loud.",
+      text: "Tap the headphones and have a spoken back-and-forth with Amigo. Pause to send, hear the reply, and keep going without touching the screen.",
+      tag: "Hands-free conversation",
+    },
+    {
       icon: "mic",
       title: "Less typing. More talking.",
       text: "Dictate a thought, pause and continue, or have a reply read aloud. Voice input uses your device’s speech services.",
@@ -201,7 +208,7 @@ function Home() {
     {
       icon: "layers",
       title: "Your phone. Your model.",
-      text: "Start with lightweight Smarty. Explore Gema and TriGema with Premium or the trial, and manage downloads in Settings.",
+      text: "Start with lightweight Smarty, or step up to Gema and TriGema. All three models are free; manage downloads in Settings.",
       tag: "Three AI models",
     },
   ];
@@ -217,9 +224,9 @@ function Home() {
             <br />A lot more <em>private.</em>
           </h1>
           <p className="hero-description">
-            Meet the AI that stays close. Chat, write, and work through your
-            ideas with AmigoLocal — powered by AI models that run right on your
-            phone.
+            Meet the AI that stays close. Chat, talk hands-free, and work
+            through your ideas with AmigoLocal — powered by AI models that run
+            right on your phone.
           </p>
           <StoreLinks />
           <p className="hero-note">
@@ -262,6 +269,9 @@ function Home() {
             <Icon name="lock" /> On-device AI
           </span>
           <span>
+            <Icon name="headphones" /> Talk hands-free
+          </span>
+          <span>
             <Icon name="chat" /> Offline text chat after setup
           </span>
           <span>
@@ -280,8 +290,8 @@ function Home() {
             </h2>
           </div>
           <p>
-            That half-written email. The idea you don’t want to lose. A question
-            about a document. Bring it to Amigo.
+            The thought you’d rather say out loud. The idea you don’t want to
+            lose. A question about a document. Bring it to Amigo.
           </p>
         </div>
         <div className="features-grid">
@@ -293,6 +303,68 @@ function Home() {
               <p>{feature.text}</p>
             </article>
           ))}
+        </div>
+      </section>
+      <section id="hands-free" className="section container handsfree-section">
+        <div>
+          <p className="eyebrow">HANDS-FREE CONVERSATION</p>
+          <h2>
+            Tap the headphones.
+            <br />
+            Just talk.
+          </h2>
+          <p>
+            Turn on hands-free and have a real back-and-forth. Say what you
+            need, pause, and Amigo answers out loud. Then keep going.
+          </p>
+          <ol className="handsfree-steps">
+            <li>
+              <span>01</span>Tap the headphones at the top of the chat.
+            </li>
+            <li>
+              <span>02</span>Talk, and pause to send your message.
+            </li>
+            <li>
+              <span>03</span>Hear the reply and keep the conversation going.
+              Tap again to end it.
+            </li>
+          </ol>
+          <p className="section-note">
+            Amigo’s replies and its voice are generated on your phone. Speech
+            recognition uses your device’s speech services.
+          </p>
+        </div>
+        <div className="handsfree-visual">
+          <div className="handsfree-panel" aria-hidden="true">
+            <div className="handsfree-bar">
+              <strong>Smarty</strong>
+              <span className="handsfree-toggle">
+                <Icon name="headphones" />
+              </span>
+            </div>
+            <div className="handsfree-thread">
+              <p className="handsfree-user">
+                <span>You</span>Make it Friday.
+              </p>
+              <p className="handsfree-amigo">
+                <span>Amigo</span>See you Friday!
+              </p>
+            </div>
+            <div className="handsfree-composer">
+              <span className="handsfree-wave">
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
+              Listening...
+            </div>
+            <p className="handsfree-status">Hands-free on · Pause to send</p>
+          </div>
+          <p className="section-note">
+            Illustration of a hands-free conversation.
+          </p>
         </div>
       </section>
       <section id="inside" className="section screenshot-section">
@@ -404,8 +476,8 @@ function Home() {
             <span>03</span>
             <h3>Let the ideas come.</h3>
             <p>
-              Start a conversation, write a note, or explore a document. Text AI
-              runs on your device after setup.
+              Start a conversation, tap the headphones to talk, write a note, or
+              explore a document. Text AI runs on your device after setup.
             </p>
           </article>
         </div>
@@ -419,29 +491,39 @@ function Home() {
           <details>
             <summary>What’s included for free?</summary>
             <p>
-              Free includes Smarty with unlimited chat, plus daily allowances of
-              10 minutes of dictation, 3 email polishes, 10 note polishes, and 5
-              document questions. Dictation time is shared across microphone
-              features; allowances reset at local midnight.
+              All three models are free, with unlimited chat. Free also
+              includes daily allowances of 10 minutes of dictation, 10 note
+              polishes, and 5 document questions. Dictation time is shared
+              across microphone features; allowances reset at local midnight.
             </p>
           </details>
           <details>
             <summary>What does Premium add?</summary>
             <p>
-              Premium unlocks Gema and TriGema and removes the free plan’s daily
-              feature allowances. The app includes a seven-day local trial.
-              Monthly and yearly subscriptions are available; see the app’s
-              store checkout for current prices. The local trial does not start
-              a paid subscription automatically.
+              Premium removes the free plan’s daily feature allowances. The
+              models are free either way. The app includes a seven-day local
+              trial. Monthly and yearly subscriptions are available; see the
+              app’s store checkout for current prices. The local trial does not
+              start a paid subscription automatically.
+            </p>
+          </details>
+          <details>
+            <summary>How does hands-free work?</summary>
+            <p>
+              Tap the headphones at the top of the chat and start talking.
+              Pause to send your message, and Amigo answers out loud. Keep the
+              conversation going for as long as you like, then tap the
+              headphones again to end it. Hands-free needs microphone access.
             </p>
           </details>
           <details>
             <summary>Does everything work offline?</summary>
             <p>
-              Text generation and document answers run locally once a model is
-              downloaded. Downloads and store purchases need internet. Voice
-              recognition depends on your device’s speech services, permissions,
-              and language support, and may need a connection.
+              Text generation, document answers, and Amigo’s spoken replies run
+              locally once a model is downloaded. Downloads and store purchases
+              need internet. Voice recognition, including in hands-free,
+              depends on your device’s speech services, permissions, and
+              language support, and may need a connection.
             </p>
           </details>
           <details>
@@ -582,6 +664,9 @@ function App() {
           <nav aria-label="Main navigation">
             <Link className="desktop-link" to="/#features">
               Features
+            </Link>
+            <Link className="desktop-link" to="/#hands-free">
+              Hands-free
             </Link>
             <Link className="desktop-link" to="/#inside">
               Inside the app
